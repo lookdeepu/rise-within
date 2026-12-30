@@ -44,13 +44,35 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .act[aria-pressed=true] svg{fill:#d96c6c;stroke:#d96c6c}
 #practice{text-align:center}
 #pline{font-size:24px;margin:24px 0;min-height:4em}
+#profile{margin:auto;width:100%;height:100%;max-height:100%;border-radius:0;background:#443533;color:#f0e2dc;overflow-y:auto}
+#profile button{background:#5f4e4d;color:#f0e2dc}
+#profile h3{font:500 26px Georgia,serif;margin:22px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.streakbox{background:#3b2d2c;border:1px solid #2a1f1e;border-radius:22px;padding:16px;margin-top:8px;font-family:system-ui,sans-serif}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;margin-top:12px;font-size:13px}
+.week i{display:block;width:32px;height:32px;line-height:32px;border-radius:50%;margin:6px auto 0;background:#574745;font-style:normal}
+.week i.on{background:#e8a9a9;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#profile .grid button{border-radius:20px;min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:16px}
+.grid span{font-size:30px}
+#saver{margin:0;width:100%;height:100%;max-width:100%;max-height:100%;border-radius:0;background:#1d1514;color:#f0e2dc;text-align:center}
+#saver div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-size:28px}
+#saver b{font-size:56px;font-weight:500}
 </style>
 </head>
 <body>
 <header><button data-open="profile" aria-label="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21c0-6 5-5 6-8m12 8c0-6-5-5-6-8M3 21h18"/></svg></button><div id="goal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14 3 8.5C3 4 9 2.500 12 7c3-4.500 9-3 9 1.500C21 14 12 20 12 20Z"/></svg><span id="count">0/5</span><i><b id="bar"></b></i></div><button data-open="journey" aria-label="My progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5 4 4-6 4 6 5-4-3 12H6Z"/></svg></button></header>
 <main id="feed" aria-live="polite"></main>
 <nav><button data-open="cats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span id="topic">General</span></button><button id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M8 17v-4a4 4 0 0 1 8 0v4M3 19c2-4 6-1 9 1 3-2 7-5 9-1-3 3-7 3-9 1-2 2-6 2-9-1Z"/></svg>Practice</button><button data-open="themes" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13v6H4zM17 6h3v6h-8v3M10 15h4v6h-4z"/></svg></button></nav>
-<dialog id="profile"><h2>Profile</h2><div class="list"><button data-open="mine">Add my own line</button><button data-open="remind">Daily reminder</button></div><button data-close>Close</button></dialog>
+<dialog id="profile"><div class="top"><h2>Profile</h2><button data-close>✕ Close</button></div>
+<div class="streakbox"><div class="top"><b id="streakTitle">Your streak</b><button id="shareStreak">Share</button></div><div class="week" id="week"></div></div>
+<h3>Customize the app</h3><div class="grid"><button data-open="cats"><span aria-hidden="true">🗂️</span>Topics you follow</button><button data-open="themes"><span aria-hidden="true">🖼️</span>Wallpapers</button><button id="saverBtn"><span aria-hidden="true">🔌</span>Screen saver</button><button data-open="remind"><span aria-hidden="true">🔔</span>Reminders</button><button data-open="icons"><span aria-hidden="true">✨</span>App icon</button><button data-open="widgets"><span aria-hidden="true">📱</span>Widgets</button></div>
+<h3>My content</h3><div class="grid"><button data-open="journey"><span aria-hidden="true">🤍</span>Favorites</button><button data-open="colls"><span aria-hidden="true">🔖</span>Collections</button><button data-open="mine"><span aria-hidden="true">🪶</span>My affirmation</button><button data-open="hist"><span aria-hidden="true">⏳</span>History</button></div></dialog>
+<dialog id="icons"><h2>App icon</h2><div class="list" id="iconList"></div><small>Changes the browser tab icon. An icon already on your home screen will not change.</small><button data-close>Done</button></dialog>
+<dialog id="widgets"><h2>Widgets</h2><small>Pending: a web page cannot create phone widgets. That needs a native app. You can use "Add to Home screen" in your browser menu for one-tap access.</small><button data-close>Close</button></dialog>
+<dialog id="colls"><h2>Collections</h2><form id="collForm"><input id="collName" maxlength="40" placeholder="New collection name" required><button>Create</button></form><div id="collList"></div><button data-close>Close</button></dialog>
+<dialog id="hist"><h2>History</h2><div id="histList"></div><button data-close>Close</button></dialog>
+<dialog id="saver" aria-label="Screen saver, tap to close"><div><b id="clock"></b><p id="sline"></p><small>Tap to close</small></div></dialog>
 <dialog id="journey"><h2>My progress</h2><p id="streak"></p><div id="favList"></div><button data-close>Close</button></dialog>
 <dialog id="practice"><h2>Practice</h2><p id="pline"></p><small id="pstep"></small><div class="list" style="justify-content:center"><button id="hear">Hear it</button><button id="next">Next</button></div><button data-close>End</button></dialog>
 
@@ -72,14 +94,16 @@ const THEMES={Blush:["",""],Dawn:["linear-gradient(160deg,#ffd9c0,#f6a5a5)","#3b
 
 const $=s=>document.querySelector(s);
 const load=()=>{try{return JSON.parse(localStorage.getItem("rise"))||{}}catch(e){return{}}};
-const S=Object.assign({cats:Object.keys(BANK),theme:"Blush",day:"",liked:[],favs:[],own:[],onlyFavs:false,last:"",streak:0,time:"07:00"},load());
+const S=Object.assign({cats:Object.keys(BANK),theme:"Blush",day:"",liked:[],favs:[],own:[],onlyFavs:false,last:"",streak:0,time:"07:00",days:null,history:[],colls:{},icon:"🌅"},load());
 if(!S.v2){S.v2=1;S.theme="Blush"}
 const save=()=>{try{localStorage.setItem("rise",JSON.stringify(S))}catch(e){}};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",4000)};
 const el=(tag,text,fn)=>{const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;return e};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const q=e.target.dataset.q;if(!e.isIntersecting||!q)return;S.history=[q,...S.history.filter(x=>x!==q)].slice(0,50);save()}),{threshold:.6});
 function render(){
+  seen.disconnect();
   let items=S.onlyFavs?[...S.favs]:shuffle([...S.cats.flatMap(c=>BANK[c]||[]),...S.own]);
   const feed=$("#feed");feed.innerHTML="";
   if(!items.length)items=[S.onlyFavs?"No favourites yet. Tap ♡ on a line you like.":"Pick a topic or add your own words."];
@@ -94,6 +118,7 @@ function render(){
     row.append(sh,fav);
     c.append(el("p",q),row);
     feed.append(c);
+    if([...Object.values(BANK).flat(),...S.own].includes(q)){c.dataset.q=q;seen.observe(c)}
   });
   feed.scrollTop=0;
 }
@@ -113,12 +138,40 @@ function chips(){
   const ol=$("#ownList");ol.innerHTML="";
   S.own.forEach((q,i)=>{const d=el("div","");d.className="list";d.append(el("small",q),el("button","Delete",()=>{S.own.splice(i,1);S.favs=S.favs.filter(x=>x!==q);save();chips();render()}));ol.append(d)});
 }
+function lists(){
+  const h=$("#histList");h.innerHTML="";
+  if(!S.history.length)h.append(el("small","Nothing yet."));S.history.forEach(q=>h.append(el("small",q)));
+  const c=$("#collList");c.innerHTML="";
+  Object.entries(S.colls).forEach(([name,items])=>{
+    const head=el("div","");head.className="list";head.append(el("b",name),el("button","Delete",()=>{delete S.colls[name];save();lists()}));c.append(head);
+    items.forEach(q=>{const d=el("div","");d.className="list";d.append(el("small",q),el("button","Remove",()=>{S.colls[name]=items.filter(x=>x!==q);save();lists()}));c.append(d)});
+    const left=S.favs.filter(q=>!items.includes(q));
+    if(!left.length){c.append(el("small","Tap ♡ on more lines to add them here."));return}
+    const sel=document.createElement("select");sel.setAttribute("aria-label","Add a saved line to "+name);sel.append(new Option("Add a saved line…",""));left.forEach(q=>sel.append(new Option(q,q)));
+    sel.onchange=()=>{if(sel.value){items.push(sel.value);save();lists()}};c.append(sel);
+  });
+}
+function week(){
+  const w=$("#week");w.innerHTML="";
+  for(let k=5;k>=-1;k--){const d=new Date();d.setDate(d.getDate()-k);const on=S.days.includes(d.toDateString());
+    const cell=el("div",d.toLocaleDateString("en",{weekday:"short"}));const dot=el("i",on?"✓":"");if(on)dot.className="on";cell.append(dot);w.append(cell)}
+  $("#streakTitle").textContent="Your streak: "+S.streak+" day"+(S.streak>1?"s":"");
+}
+function icon(){
+  let l=$("link[rel=icon]");if(!l){l=document.createElement("link");l.rel="icon";document.head.append(l)}
+  l.href="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">'+S.icon+'</text></svg>');
+  const box=$("#iconList");box.innerHTML="";
+  ["🌅","🪷","⭐","🕉️","🌿"].forEach(i=>{const b=el("button",i,()=>{S.icon=i;save();icon()});b.setAttribute("aria-pressed",S.icon===i);box.append(b)});
+}
 const day=d=>d.toDateString();
 const now=new Date(),y=new Date(now);y.setDate(y.getDate()-1);
 if(S.last!==day(now)){S.streak=S.last===day(y)?S.streak+1:1;S.last=day(now);save()}
+if(!S.days){S.days=[];for(let k=0;k<Math.min(S.streak,7);k++){const d=new Date(now);d.setDate(d.getDate()-k);S.days.push(day(d))}}
+if(!S.days.includes(day(now)))S.days.push(day(now));
+S.days=S.days.slice(-60);save();
 if(S.day!==day(now)){S.day=day(now);S.liked=[];save()}
 $("#streak").textContent="🔥 Streak: "+S.streak+" day"+(S.streak>1?"s":"");
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>$("#"+b.dataset.open).showModal());
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{lists();week();$("#"+b.dataset.open).showModal()});
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("#addForm").onsubmit=e=>{e.preventDefault();const v=$("#own").value.trim();if(!v)return;S.own.push(v);$("#own").value="";save();chips();render();toast("Added")};
 $("#time").value=S.time;
@@ -135,7 +188,18 @@ const show=()=>{$("#pline").textContent=lines[i];$("#pstep").textContent=(i+1)+"
 $("#start").onclick=()=>{lines=shuffle([...S.cats.flatMap(c=>BANK[c]||[]),...S.own]).slice(0,5);if(!lines.length)return toast("Pick a topic first");i=0;show();$("#practice").showModal()};
 $("#next").onclick=()=>{if(++i>=lines.length){$("#practice").close();toast("Practice done")}else show()};
 $("#hear").onclick=()=>{if(!window.speechSynthesis)return toast("Speech isn't supported here");speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lines[i]))};
-theme();chips();render();
+$("#collForm").onsubmit=e=>{e.preventDefault();const v=$("#collName").value.trim();if(!v)return;if(!Object.hasOwn(S.colls,v))S.colls[v]=[];$("#collName").value="";save();lists()};
+$("#shareStreak").onclick=async()=>{const t="My Rise Within streak: "+S.streak+" day"+(S.streak>1?"s":"");try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast("Copied")}}catch(e){if(e.name!=="AbortError")toast("Sharing is blocked here")}};
+let saverTimer,lock;
+$("#saverBtn").onclick=async()=>{
+  const pool=shuffle([...S.cats.flatMap(c=>BANK[c]||[]),...S.own]);let n=0,ticks=0;
+  const tick=()=>{$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});if(ticks++%8===0)$("#sline").textContent=pool.length?pool[n++%pool.length]:"Pick a topic first."};
+  tick();saverTimer=setInterval(tick,1000);$("#saver").showModal();
+  try{lock=await navigator.wakeLock.request("screen");if(!$("#saver").open)lock.release()}catch(e){}
+};
+$("#saver").onclick=()=>$("#saver").close();
+$("#saver").onclose=()=>{clearInterval(saverTimer);if(lock)lock.release().catch(()=>{})};
+icon();theme();chips();render();
 </script>
 </body>
 </html>
