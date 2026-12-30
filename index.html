@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rise Within</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/quicksand@5/500.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:linear-gradient(160deg,#ffd9c0,#f6a5a5);--fg:#3b1f2b}
+html,body{height:100%}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--fg);overflow:hidden}
+button,input,select{font:600 14px system-ui,sans-serif;color:inherit}
+button{cursor:pointer;border:0;border-radius:99px;padding:10px 16px;background:rgba(255,255,255,.3)}
+button[aria-pressed=true]{background:var(--fg);color:#fff}
+header,nav{position:fixed;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:14px;z-index:2}
+header{top:env(safe-area-inset-top);justify-content:space-between}
+nav{bottom:env(safe-area-inset-bottom)}
+#feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+.card{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 28px;gap:28px}
+.card p{font-size:clamp(28px,7vw,48px);line-height:1.3;max-width:16em}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+dialog{margin:auto auto 0;width:100%;max-width:520px;max-height:80%;border:0;border-radius:24px 24px 0 0;padding:20px;background:#fffaf6;color:#2b1d22}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h2{margin-bottom:14px}
+dialog button{background:#f0e4de}
+dialog input,dialog select{width:100%;padding:12px;margin:6px 0;border:1px solid #d9c6bd;border-radius:12px;background:#fff}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+small{font:13px system-ui,sans-serif;display:block;margin:8px 0}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;font:14px system-ui;display:none;z-index:9;max-width:90%}
+:root{--bg:radial-gradient(120% 55% at 100% 62%,#f5d0c2 0,transparent 70%),radial-gradient(100% 50% at 0 48%,#e0b4a9 0,transparent 75%),linear-gradient(#d5dad4,#e6d3cb 35%,#efd5cc 65%,#f1efec);--fg:#2f3a4a;--chip:#f2eae6}
+body{font-family:Quicksand,system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow:hidden}
+button{background:var(--chip);color:#2f3a4a}
+header,nav{align-items:center;justify-content:space-between!important;padding:28px 22px!important;max-width:560px;margin:auto}
+header button,nav button{box-shadow:0 2px 6px rgba(0,0,0,.14);height:54px;min-width:54px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:500}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#goal{display:flex;align-items:center;gap:10px;background:var(--chip);color:#2f3a4a;border-radius:99px;padding:0 14px;height:40px;width:46%;font:500 17px system-ui}
+#goal i{flex:1;height:8px;border-radius:9px;background:#bbb;overflow:hidden}
+#goal b{display:block;height:100%;width:0;background:#d98274}
+.card p{font-weight:500;font-size:clamp(28px,7.6vw,44px)!important}
+.act{background:none;padding:8px 20px}
+.act svg{width:42px;height:42px}
+.act[aria-pressed=true]{background:none;color:var(--fg)}
+.act[aria-pressed=true] svg{fill:#d96c6c;stroke:#d96c6c}
+#practice{text-align:center}
+#pline{font-size:24px;margin:24px 0;min-height:4em}
+</style>
+</head>
+<body>
+<header><button data-open="profile" aria-label="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21c0-6 5-5 6-8m12 8c0-6-5-5-6-8M3 21h18"/></svg></button><div id="goal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14 3 8.5C3 4 9 2.500 12 7c3-4.500 9-3 9 1.500C21 14 12 20 12 20Z"/></svg><span id="count">0/5</span><i><b id="bar"></b></i></div><button data-open="journey" aria-label="My progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l5 4 4-6 4 6 5-4-3 12H6Z"/></svg></button></header>
+<main id="feed" aria-live="polite"></main>
+<nav><button data-open="cats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span id="topic">General</span></button><button id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M8 17v-4a4 4 0 0 1 8 0v4M3 19c2-4 6-1 9 1 3-2 7-5 9-1-3 3-7 3-9 1-2 2-6 2-9-1Z"/></svg>Practice</button><button data-open="themes" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13v6H4zM17 6h3v6h-8v3M10 15h4v6h-4z"/></svg></button></nav>
+<dialog id="profile"><h2>Profile</h2><div class="list"><button data-open="mine">Add my own line</button><button data-open="remind">Daily reminder</button></div><button data-close>Close</button></dialog>
+<dialog id="journey"><h2>My progress</h2><p id="streak"></p><div id="favList"></div><button data-close>Close</button></dialog>
+<dialog id="practice"><h2>Practice</h2><p id="pline"></p><small id="pstep"></small><div class="list" style="justify-content:center"><button id="hear">Hear it</button><button id="next">Next</button></div><button data-close>End</button></dialog>
+
+<dialog id="cats"><h2>Topics</h2><div class="list" id="catList"></div><button data-close>Done</button></dialog>
+<dialog id="themes"><h2>Themes</h2><div class="list" id="themeList"></div><button data-close>Done</button></dialog>
+<dialog id="mine"><h2>Your own words</h2><form id="addForm"><input id="own" maxlength="140" placeholder="I am..." required><button>Save</button></form><div id="ownList"></div><button data-close>Close</button></dialog>
+<dialog id="remind"><h2>Daily reminder</h2><input type="time" id="time" value="07:00"><button id="cal">Add to Google Calendar</button><small>Creates a repeating daily event. A web page can't notify you reliably once it's closed, so your calendar does that job.</small><button data-close>Close</button></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const BANK={
+"Self-worth":["I am enough as I am today.","I deserve the same kindness I give others.","My worth is not measured by my output.","I am allowed to take up space.","I trust the person I am becoming."],
+"Confidence":["I can do hard things one step at a time.","My voice is worth hearing.","I learn by trying, not by waiting to be ready.","I have handled difficulty before.","I am brave enough to begin."],
+"Calm":["I can pause before I respond.","This breath is enough for now.","I release what I cannot control.","I do not need to solve everything tonight.","I move at a steady pace."],
+"Health":["I care for my body because it carries me.","Rest is part of my progress.","Small healthy choices add up.","I listen when my body asks for a break.","I enjoy moving in ways that feel good."],
+"Wealth":["I make patient decisions with money.","I protect my downside before chasing upside.","I create value that others are glad to pay for.","I spend on what matters to me.","Small savings give me room to choose."],
+"Family":["I give my full attention to the people I love.","I can listen without fixing.","I show love in small daily acts.","I can apologise and begin again.","I make time for those who matter."]};
+const THEMES={Blush:["",""],Dawn:["linear-gradient(160deg,#ffd9c0,#f6a5a5)","#3b1f2b"],Ocean:["linear-gradient(160deg,#0f4c75,#1b262c)","#eef7ff"],Forest:["linear-gradient(160deg,#d8e8c8,#7fa88b)","#132a1c"],Night:["linear-gradient(160deg,#2b1055,#0b0b1f)","#f3edff"],Paper:["#f7f3ea","#222"]};
+
+const $=s=>document.querySelector(s);
+const load=()=>{try{return JSON.parse(localStorage.getItem("rise"))||{}}catch(e){return{}}};
+const S=Object.assign({cats:Object.keys(BANK),theme:"Blush",day:"",liked:[],favs:[],own:[],onlyFavs:false,last:"",streak:0,time:"07:00"},load());
+if(!S.v2){S.v2=1;S.theme="Blush"}
+const save=()=>{try{localStorage.setItem("rise",JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",4000)};
+const el=(tag,text,fn)=>{const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;return e};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function render(){
+  let items=S.onlyFavs?[...S.favs]:shuffle([...S.cats.flatMap(c=>BANK[c]||[]),...S.own]);
+  const feed=$("#feed");feed.innerHTML="";
+  if(!items.length)items=[S.onlyFavs?"No favourites yet. Tap ♡ on a line you like.":"Pick a topic or add your own words."];
+  items.forEach(q=>{
+    const c=el("section","");c.className="card";
+    const row=el("div","");row.className="row";
+    const fav=el("button","",()=>{const had=S.favs.includes(q);S.favs=had?S.favs.filter(x=>x!==q):[...S.favs,q];S.liked=had?S.liked.filter(x=>x!==q):[...S.liked,q];save();paint();progress()});
+    fav.className="act";fav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14 3 8.5C3 4 9 2.500 12 7c3-4.500 9-3 9 1.500C21 14 12 20 12 20Z"/></svg>';fav.setAttribute("aria-label","Save");
+    const paint=()=>fav.setAttribute("aria-pressed",S.favs.includes(q));paint();
+    const sh=el("button","",async()=>{try{if(navigator.share)await navigator.share({text:q});else{await navigator.clipboard.writeText(q);toast("Copied")}}catch(e){if(e.name!=="AbortError")toast("Sharing is blocked here")}});
+    sh.className="act";sh.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l8 7-8 7v-4c-6 0-9 2-11 6 0-8 4-12 11-12Z"/></svg>';sh.setAttribute("aria-label","Share");
+    row.append(sh,fav);
+    c.append(el("p",q),row);
+    feed.append(c);
+  });
+  feed.scrollTop=0;
+}
+function progress(){
+  const n=Math.min(S.liked.length,5);$("#count").textContent=n+"/5";$("#bar").style.width=n*20+"%";
+  const l=$("#favList");l.innerHTML="";l.append(el("small",S.favs.length?"Saved lines":"No saved lines yet."));S.favs.forEach(q=>l.append(el("small","♥ "+q)));
+  $("#topic").textContent=S.onlyFavs?"Saved":S.cats.length===1?S.cats[0]:"General";
+}
+function theme(){const [bg,fg]=THEMES[S.theme]||THEMES.Blush;document.documentElement.style.setProperty("--bg",bg);document.documentElement.style.setProperty("--fg",fg)}
+function chips(){
+  progress();
+  const cl=$("#catList");cl.innerHTML="";
+  const f=el("button","♥ Favourites only",()=>{S.onlyFavs=!S.onlyFavs;save();chips();render()});f.setAttribute("aria-pressed",S.onlyFavs);cl.append(f);
+  Object.keys(BANK).forEach(n=>{const b=el("button",n,()=>{S.cats=S.cats.includes(n)?S.cats.filter(x=>x!==n):[...S.cats,n];S.onlyFavs=false;save();chips();render()});b.setAttribute("aria-pressed",S.cats.includes(n));cl.append(b)});
+  const tl=$("#themeList");tl.innerHTML="";
+  Object.keys(THEMES).forEach(n=>{const b=el("button",n,()=>{S.theme=n;save();theme();chips()});b.setAttribute("aria-pressed",S.theme===n);tl.append(b)});
+  const ol=$("#ownList");ol.innerHTML="";
+  S.own.forEach((q,i)=>{const d=el("div","");d.className="list";d.append(el("small",q),el("button","Delete",()=>{S.own.splice(i,1);S.favs=S.favs.filter(x=>x!==q);save();chips();render()}));ol.append(d)});
+}
+const day=d=>d.toDateString();
+const now=new Date(),y=new Date(now);y.setDate(y.getDate()-1);
+if(S.last!==day(now)){S.streak=S.last===day(y)?S.streak+1:1;S.last=day(now);save()}
+if(S.day!==day(now)){S.day=day(now);S.liked=[];save()}
+$("#streak").textContent="🔥 Streak: "+S.streak+" day"+(S.streak>1?"s":"");
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>$("#"+b.dataset.open).showModal());
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#addForm").onsubmit=e=>{e.preventDefault();const v=$("#own").value.trim();if(!v)return;S.own.push(v);$("#own").value="";save();chips();render();toast("Added")};
+$("#time").value=S.time;
+$("#cal").onclick=()=>{
+  S.time=$("#time").value||"07:00";save();
+  const [h,m]=S.time.split(":").map(Number),p=n=>String(n).padStart(2,"0");
+  const s=new Date();s.setHours(h,m,0,0);const e=new Date(s.getTime()+5*60000);
+  const f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00";
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Rise Within: read one affirmation")+"&dates="+f(s)+"/"+f(e)+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY")+"&ctz="+encodeURIComponent(tz),"_blank","noopener");
+};
+let lines=[],i=0;
+const show=()=>{$("#pline").textContent=lines[i];$("#pstep").textContent=(i+1)+" of "+lines.length+". Breathe in for 4, read it, breathe out for 4.";$("#next").textContent=i===lines.length-1?"Finish":"Next"};
+$("#start").onclick=()=>{lines=shuffle([...S.cats.flatMap(c=>BANK[c]||[]),...S.own]).slice(0,5);if(!lines.length)return toast("Pick a topic first");i=0;show();$("#practice").showModal()};
+$("#next").onclick=()=>{if(++i>=lines.length){$("#practice").close();toast("Practice done")}else show()};
+$("#hear").onclick=()=>{if(!window.speechSynthesis)return toast("Speech isn't supported here");speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lines[i]))};
+theme();chips();render();
+</script>
+</body>
+</html>
